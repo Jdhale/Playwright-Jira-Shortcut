@@ -1,0 +1,180 @@
+{
+  "22784c0678755cbb980affc8b7320bed89acd54b9426a2ad56261cd0076bfb79": {
+    "expires_at": 1796232984.9024513,
+    "actions": [
+      {
+        "action": "offer",
+        "target_index": null
+      }
+    ]
+  },
+  "e8b925966a9eb9814246cb9f363a44d6aec92a00ffbe031b37d845de7d4283ac": {
+    "expires_at": 1796232996.0492895,
+    "actions": [
+      {
+        "action": "click",
+        "target_index": 174,
+        "target_signature": {
+          "tag": "a",
+          "role": "link",
+          "accessible_name": null,
+          "aria_label": null,
+          "placeholder": null,
+          "name": null,
+          "id": null,
+          "testid": null,
+          "text": "Try it Yourself »"
+        }
+      }
+    ]
+  },
+  "f7fb25519534bda2920b4680f49a07ebc6ee0ea3294ae885162a287bdb6fc2a2": {
+    "expires_at": 1796233004.0809834,
+    "actions": [
+      {
+        "action": "click",
+        "target_index": 113,
+        "target_signature": {
+          "tag": "a",
+          "role": "link",
+          "accessible_name": null,
+          "aria_label": null,
+          "placeholder": null,
+          "name": null,
+          "id": null,
+          "testid": null,
+          "text": "HTML Input Types"
+        }
+      }
+    ]
+  },
+  "a874a821f6d65dbaa5fbb416a1beb3983d2f247bfea7f24556390578aa881d5a": {
+    "expires_at": 1796233009.988139,
+    "actions": [
+      {
+        "action": "click",
+        "target_index": 111,
+        "target_signature": {
+          "tag": "a",
+          "role": "link",
+          "accessible_name": null,
+          "aria_label": null,
+          "placeholder": null,
+          "name": null,
+          "id": null,
+          "testid": null,
+          "text": "Input Types"
+        }
+      }
+    ]
+  },
+  "c813c54fb496982acb985e637ef7c688badd522f5ebc2ec6bc2bd95315c315df": {
+    "expires_at": 1796233018.1372373,
+    "actions": [
+      {
+        "action": "click",
+        "target_index": 114,
+        "target_signature": {
+          "tag": "a",
+          "role": "link",
+          "accessible_name": null,
+          "aria_label": null,
+          "placeholder": null,
+          "name": null,
+          "id": null,
+          "testid": null,
+          "text": "HTML Input Attributes"
+        }
+      }
+    ]
+  },
+  "a43d769c2b583172b3db53b047b710218f4418257ec8cb92389118f83d857f29": {
+    "expires_at": 1796233026.6828058,
+    "actions": [
+      {
+        "action": "click",
+        "target_index": 173,
+        "target_signature": {
+          "tag": "a",
+          "role": "link",
+          "accessible_name": null,
+          "aria_label": null,
+          "placeholder": null,
+          "name": null,
+          "id": null,
+          "testid": null,
+          "text": "Try it Yourself »"
+        }
+      }
+    ]
+  },
+  "645ba4a846ea7e5105ee9c02450a845d1dff5db127e166e89209edc7b55fcfff": {
+    "expires_at": 1796233044.7706497,
+    "actions": [
+      {
+        "action": "click",
+        "target_index": 5,
+        "target_signature": {
+          "tag": "button",
+          "role": "button",
+          "accessible_name": "",
+          "aria_label": null,
+          "placeholder": null,
+          "name": null,
+          "id": "runbtn",
+          "testid": null,
+          "text": "Run ❯"
+        }
+      }
+    ]
+  },
+  "fd49d917774e76d8626e8ade81f9b587588ce7011f41f01f17ad546fb1de92fe": {
+    "expires_at": 1796233051.720138,
+    "actions": [
+      {
+        "action": "type",
+        "target_index": 9,
+        "target_signature": {
+          "tag": "textarea",
+          "role": "textbox",
+          "accessible_name": "",
+          "aria_label": null,
+          "placeholder": null,
+          "name": null,
+          "id": null,
+          "testid": null,
+          "text": ""
+        }
+      }
+    ]
+  },
+  "387681122282250afe9b02c788f7f36d94430b0b2aa5089a9d5db357ae7ce0d1": {
+    "expires_at": 1796233058.935342,
+    "actions": [
+      {
+        "action": "click",
+        "target_index": 5,
+        "target_signature": {
+          "tag": "button",
+          "role": "button",
+          "accessible_name": "",
+          "aria_label": null,
+          "placeholder": null,
+          "name": null,
+          "id": "runbtn",
+          "testid": null,
+          "text": "Run ❯"
+        }
+      }
+    ]
+  },
+  "4acbc3f4520d9ab1473a30d0c22b6976c21959c93813e6cf300b2f39b89b2a83": {
+    "expires_at": 1796233062.189945,
+    "actions": [
+      {
+        "action": "ignore",
+        "target_index": null
+      }
+    ]
+  }
+}

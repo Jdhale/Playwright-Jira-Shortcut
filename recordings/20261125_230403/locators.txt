@@ -1,0 +1,37 @@
+BEST LOCATOR FOR EACH STEP
+
+2. Click the "Example" element
+   Playwright : page.locator("div.w3-example:nth-of-type(4) > h3")
+   Selenium   : driver.find_element(By.CSS_SELECTOR, "div.w3-example:nth-of-type(4) > h3")
+
+3. Click the "HTML Input Types" link
+   Playwright : page.locator("a.overview_header:nth-of-type(51)")
+   Selenium   : driver.find_element(By.CSS_SELECTOR, "a.overview_header:nth-of-type(51)")
+
+5. Click the "Input Type Password" element
+   Playwright : page.get_by_text("Input Type Password", exact=True)
+   Selenium   : driver.find_element(By.XPATH, "//h2[normalize-space()='Input Type Password']")
+
+6. Click the "HTML Input Attributes" link
+   Playwright : page.get_by_role("link", name="HTML Input Attributes", exact=True)
+   Selenium   : driver.find_element(By.XPATH, "//a[normalize-space()='HTML Input Attributes']")
+
+8. Click the "Try it Yourself »" link
+   Playwright : page.locator("div.w3-example:nth-of-type(4) > a.w3-btn.w3-margin-bottom")
+   Selenium   : driver.find_element(By.CSS_SELECTOR, "div.w3-example:nth-of-type(4) > a.w3-btn.w3-margin-bottom")
+
+9. Type "janhvi" in an unnamed field
+   Playwright : page.locator("div.CodeMirror.cm-s-default > div:nth-of-type(1) > textarea")
+   Selenium   : driver.find_element(By.CSS_SELECTOR, "div.CodeMirror.cm-s-default > div:nth-of-type(1) > textarea")
+
+10. Click an unnamed element
+   Playwright : page.locator("div.CodeMirror-scroll:nth-of-type(6)")
+   Selenium   : driver.find_element(By.CSS_SELECTOR, "div.CodeMirror-scroll:nth-of-type(6)")
+
+11. Clear an unnamed field
+   Playwright : page.locator("div.CodeMirror.cm-s-default > div:nth-of-type(1) > textarea")
+   Selenium   : driver.find_element(By.CSS_SELECTOR, "div.CodeMirror.cm-s-default > div:nth-of-type(1) > textarea")
+
+12. Click the "Run ❯" button
+   Playwright : page.locator("#runbtn")
+   Selenium   : driver.find_element(By.CSS_SELECTOR, "#runbtn")

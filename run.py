@@ -18,6 +18,8 @@ def main():
     parser = argparse.ArgumentParser(description="Record clicks and get the best locators.")
     parser.add_argument("url", help="website to open, e.g. https://example.com")
     parser.add_argument("--out", default="recordings", help="folder where results are saved")
+    parser.add_argument("--no-screenshots", action="store_true", help="do not take a screenshot per step")
+    parser.add_argument("--no-review", action="store_true", help="skip the delete/edit review after Stop")
     args = parser.parse_args()
 
     url = args.url if args.url.startswith(("http://", "https://")) else "https://" + args.url
@@ -25,7 +27,7 @@ def main():
         sys.stdout.reconfigure(errors="replace")  # avoids crashes on special characters in Windows
 
     try:
-        asyncio.run(run(url, args.out))
+        asyncio.run(run(url, args.out, not args.no_screenshots, not args.no_review))
     except KeyboardInterrupt:
         print("\nStopped (Ctrl+C). Files were saved after every step.")
 

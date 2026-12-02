@@ -1,0 +1,134 @@
+{
+  "name": "test",
+  "url": "https://www.w3schools.com/html/html_form_elements.asp",
+  "summary": [
+    {
+      "kind": "click",
+      "label": "Example",
+      "role": "element"
+    },
+    {
+      "kind": "click",
+      "label": "HTML Input Types",
+      "role": "link"
+    },
+    {
+      "kind": "click",
+      "label": "Input Type Password",
+      "role": "element"
+    },
+    {
+      "kind": "click",
+      "label": "HTML Input Attributes",
+      "role": "link"
+    },
+    {
+      "kind": "click",
+      "label": "Try it Yourself »",
+      "role": "link"
+    },
+    {
+      "kind": "fill",
+      "label": "",
+      "role": "field"
+    },
+    {
+      "kind": "click",
+      "label": "",
+      "role": "element"
+    },
+    {
+      "kind": "fill",
+      "label": "",
+      "role": "field"
+    },
+    {
+      "kind": "click",
+      "label": "Run ❯",
+      "role": "button"
+    }
+  ],
+  "actions": [
+    {
+      "kind": "click",
+      "label": "Example",
+      "role": "element",
+      "text": "Click the \"Example\" element",
+      "value": null,
+      "url": null,
+      "selector": "div.w3-example:nth-of-type(4) > h3"
+    },
+    {
+      "kind": "click",
+      "label": "HTML Input Types",
+      "role": "link",
+      "text": "Click the \"HTML Input Types\" link",
+      "value": null,
+      "url": null,
+      "selector": "a.overview_header:nth-of-type(51)"
+    },
+    {
+      "kind": "click",
+      "label": "Input Type Password",
+      "role": "element",
+      "text": "Click the \"Input Type Password\" element",
+      "value": null,
+      "url": null,
+      "selector": null
+    },
+    {
+      "kind": "click",
+      "label": "HTML Input Attributes",
+      "role": "link",
+      "text": "Click the \"HTML Input Attributes\" link",
+      "value": null,
+      "url": null,
+      "selector": null
+    },
+    {
+      "kind": "click",
+      "label": "Try it Yourself »",
+      "role": "link",
+      "text": "Click the \"Try it Yourself »\" link",
+      "value": null,
+      "url": null,
+      "selector": "div.w3-example:nth-of-type(4) > a.w3-btn.w3-margin-bottom"
+    },
+    {
+      "kind": "fill",
+      "label": "",
+      "role": "field",
+      "text": "Type \"janhvi\" in an unnamed field",
+      "value": "janhvi",
+      "url": null,
+      "selector": "div.CodeMirror.cm-s-default > div:nth-of-type(1) > textarea"
+    },
+    {
+      "kind": "click",
+      "label": "",
+      "role": "element",
+      "text": "Click an unnamed element",
+      "value": null,
+      "url": null,
+      "selector": "div.CodeMirror-scroll:nth-of-type(6)"
+    },
+    {
+      "kind": "fill",
+      "label": "",
+      "role": "field",
+      "text": "Clear an unnamed field",
+      "value": "",
+      "url": null,
+      "selector": "div.CodeMirror.cm-s-default > div:nth-of-type(1) > textarea"
+    },
+    {
+      "kind": "click",
+      "label": "Run ❯",
+      "role": "button",
+      "text": "Click the \"Run ❯\" button",
+      "value": null,
+      "url": null,
+      "selector": "#runbtn"
+    }
+  ]
+}

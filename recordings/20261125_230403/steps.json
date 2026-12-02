@@ -1,0 +1,509 @@
+{
+  "url": "https://www.w3schools.com/html/html_form_elements.asp",
+  "started": "2026-11-25T23:04:03.283566",
+  "steps": [
+    {
+      "id": 1,
+      "kind": "open",
+      "text": "Open the website: https://www.w3schools.com/html/html_form_elements.asp",
+      "ts": 1795628044.4643843,
+      "ready": true,
+      "failures": [],
+      "frames": [],
+      "shadow_hosts": [],
+      "best": null,
+      "url": "https://www.w3schools.com/html/html_form_elements.asp"
+    },
+    {
+      "id": 2,
+      "kind": "click",
+      "ts": 1795628053.378657,
+      "ready": true,
+      "failures": [
+        "GET /user-sync returned 400",
+        "request GET /d/sync/cookie/generic failed (net::ERR_TOO_MANY_REDIRECTS)"
+      ],
+      "shot": "shot_0002.png",
+      "role": "element",
+      "label": "Example",
+      "value": null,
+      "frames": [],
+      "shadow_hosts": [],
+      "best": {
+        "rank": 7,
+        "name": "CSS path (backup)",
+        "why": "Built from the page structure. Works, but can break if the layout changes.",
+        "css": "div.w3-example:nth-of-type(4) > h3",
+        "xpath": null,
+        "pw": null,
+        "count": 1
+      },
+      "candidates": [
+        {
+          "rank": 7,
+          "name": "CSS path (backup)",
+          "why": "Built from the page structure. Works, but can break if the layout changes.",
+          "css": "div.w3-example:nth-of-type(4) > h3",
+          "xpath": null,
+          "pw": null,
+          "count": 1
+        },
+        {
+          "rank": 8,
+          "name": "XPath (last resort)",
+          "why": "Same idea as the CSS path, written as XPath. Use only if nothing else works.",
+          "css": null,
+          "xpath": "//*[@id='main']/div[4]/h3",
+          "pw": null,
+          "count": 1
+        },
+        {
+          "rank": 5,
+          "name": "Visible text",
+          "why": "Matches the text you can see. Easy to read, but breaks if the wording changes.",
+          "css": null,
+          "xpath": "//h3[normalize-space()='Example']",
+          "pw": "get_by_text(\"Example\", exact=True)",
+          "count": 11
+        }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "text": "Click the \"Example\" element"
+    },
+    {
+      "id": 3,
+      "kind": "click",
+      "ts": 1795628058.2282598,
+      "ready": true,
+      "failures": [],
+      "shot": "shot_0003.png",
+      "role": "link",
+      "label": "HTML Input Types",
+      "value": null,
+      "frames": [],
+      "shadow_hosts": [],
+      "best": {
+        "rank": 7,
+        "name": "CSS path (backup)",
+        "why": "Built from the page structure. Works, but can break if the layout changes.",
+        "css": "a.overview_header:nth-of-type(51)",
+        "xpath": null,
+        "pw": null,
+        "count": 1
+      },
+      "candidates": [
+        {
+          "rank": 7,
+          "name": "CSS path (backup)",
+          "why": "Built from the page structure. Works, but can break if the layout changes.",
+          "css": "a.overview_header:nth-of-type(51)",
+          "xpath": null,
+          "pw": null,
+          "count": 1
+        },
+        {
+          "rank": 8,
+          "name": "XPath (last resort)",
+          "why": "Same idea as the CSS path, written as XPath. Use only if nothing else works.",
+          "css": null,
+          "xpath": "//*[@id='leftmenuinnerinner']/a[51]",
+          "pw": null,
+          "count": 1
+        },
+        {
+          "rank": 5,
+          "name": "Visible text",
+          "why": "Matches the text you can see. Easy to read, but breaks if the wording changes.",
+          "css": null,
+          "xpath": "//a[normalize-space()='HTML Input Types']",
+          "pw": "get_by_role(\"link\", name=\"HTML Input Types\", exact=True)",
+          "count": 2
+        }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "text": "Click the \"HTML Input Types\" link"
+    },
+    {
+      "id": 4,
+      "kind": "navigate",
+      "text": "The page changed to: https://www.w3schools.com/html/html_form_input_types.asp",
+      "ts": 1795628058.484593,
+      "ready": true,
+      "failures": [],
+      "frames": [],
+      "shadow_hosts": [],
+      "best": null,
+      "url": "https://www.w3schools.com/html/html_form_input_types.asp"
+    },
+    {
+      "id": 5,
+      "kind": "click",
+      "ts": 1795628063.595716,
+      "ready": true,
+      "failures": [],
+      "shot": "shot_0005.png",
+      "role": "element",
+      "label": "Input Type Password",
+      "value": null,
+      "frames": [],
+      "shadow_hosts": [],
+      "best": {
+        "rank": 5,
+        "name": "Visible text",
+        "why": "Matches the text you can see. Easy to read, but breaks if the wording changes.",
+        "css": null,
+        "xpath": "//h2[normalize-space()='Input Type Password']",
+        "pw": "get_by_text(\"Input Type Password\", exact=True)",
+        "count": 1
+      },
+      "candidates": [
+        {
+          "rank": 5,
+          "name": "Visible text",
+          "why": "Matches the text you can see. Easy to read, but breaks if the wording changes.",
+          "css": null,
+          "xpath": "//h2[normalize-space()='Input Type Password']",
+          "pw": "get_by_text(\"Input Type Password\", exact=True)",
+          "count": 1
+        },
+        {
+          "rank": 7,
+          "name": "CSS path (backup)",
+          "why": "Built from the page structure. Works, but can break if the layout changes.",
+          "css": "#main > h2:nth-of-type(3)",
+          "xpath": null,
+          "pw": null,
+          "count": 1
+        },
+        {
+          "rank": 8,
+          "name": "XPath (last resort)",
+          "why": "Same idea as the CSS path, written as XPath. Use only if nothing else works.",
+          "css": null,
+          "xpath": "//*[@id='main']/h2[3]",
+          "pw": null,
+          "count": 1
+        }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "text": "Click the \"Input Type Password\" element"
+    },
+    {
+      "id": 6,
+      "kind": "click",
+      "ts": 1795628067.881534,
+      "ready": true,
+      "failures": [
+        "request GET /sid/json failed (net::ERR_CONNECTION_TIMED_OUT)"
+      ],
+      "shot": "shot_0006.png",
+      "role": "link",
+      "label": "HTML Input Attributes",
+      "value": null,
+      "frames": [],
+      "shadow_hosts": [],
+      "best": {
+        "rank": 5,
+        "name": "Visible text",
+        "why": "Matches the text you can see. Easy to read, but breaks if the wording changes.",
+        "css": null,
+        "xpath": "//a[normalize-space()='HTML Input Attributes']",
+        "pw": "get_by_role(\"link\", name=\"HTML Input Attributes\", exact=True)",
+        "count": 1
+      },
+      "candidates": [
+        {
+          "rank": 5,
+          "name": "Visible text",
+          "why": "Matches the text you can see. Easy to read, but breaks if the wording changes.",
+          "css": null,
+          "xpath": "//a[normalize-space()='HTML Input Attributes']",
+          "pw": "get_by_role(\"link\", name=\"HTML Input Attributes\", exact=True)",
+          "count": 1
+        },
+        {
+          "rank": 7,
+          "name": "CSS path (backup)",
+          "why": "Built from the page structure. Works, but can break if the layout changes.",
+          "css": "a.overview_header:nth-of-type(52)",
+          "xpath": null,
+          "pw": null,
+          "count": 1
+        },
+        {
+          "rank": 8,
+          "name": "XPath (last resort)",
+          "why": "Same idea as the CSS path, written as XPath. Use only if nothing else works.",
+          "css": null,
+          "xpath": "//*[@id='leftmenuinnerinner']/a[52]",
+          "pw": null,
+          "count": 1
+        }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "text": "Click the \"HTML Input Attributes\" link"
+    },
+    {
+      "id": 7,
+      "kind": "navigate",
+      "text": "The page changed to: https://www.w3schools.com/html/html_form_attributes.asp",
+      "ts": 1795628067.9960525,
+      "ready": true,
+      "failures": [],
+      "frames": [],
+      "shadow_hosts": [],
+      "best": null,
+      "url": "https://www.w3schools.com/html/html_form_attributes.asp"
+    },
+    {
+      "id": 8,
+      "kind": "click",
+      "ts": 1795628071.5068438,
+      "ready": true,
+      "failures": [
+        "request GET /sid/json failed (net::ERR_CONNECTION_TIMED_OUT)",
+        "request GET /syncframe failed (net::ERR_CONNECTION_TIMED_OUT)"
+      ],
+      "shot": "shot_0008.png",
+      "role": "link",
+      "label": "Try it Yourself »",
+      "value": null,
+      "frames": [],
+      "shadow_hosts": [],
+      "best": {
+        "rank": 7,
+        "name": "CSS path (backup)",
+        "why": "Built from the page structure. Works, but can break if the layout changes.",
+        "css": "div.w3-example:nth-of-type(4) > a.w3-btn.w3-margin-bottom",
+        "xpath": null,
+        "pw": null,
+        "count": 1
+      },
+      "candidates": [
+        {
+          "rank": 7,
+          "name": "CSS path (backup)",
+          "why": "Built from the page structure. Works, but can break if the layout changes.",
+          "css": "div.w3-example:nth-of-type(4) > a.w3-btn.w3-margin-bottom",
+          "xpath": null,
+          "pw": null,
+          "count": 1
+        },
+        {
+          "rank": 8,
+          "name": "XPath (last resort)",
+          "why": "Same idea as the CSS path, written as XPath. Use only if nothing else works.",
+          "css": null,
+          "xpath": "//*[@id='main']/div[4]/a",
+          "pw": null,
+          "count": 1
+        },
+        {
+          "rank": 5,
+          "name": "Visible text",
+          "why": "Matches the text you can see. Easy to read, but breaks if the wording changes.",
+          "css": null,
+          "xpath": "//a[normalize-space()='Try it Yourself »']",
+          "pw": "get_by_role(\"link\", name=\"Try it Yourself »\", exact=True)",
+          "count": 15
+        }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "text": "Click the \"Try it Yourself »\" link"
+    },
+    {
+      "id": 9,
+      "kind": "fill",
+      "ts": 1795628077.8763251,
+      "ready": true,
+      "failures": [],
+      "shot": "shot_0009.png",
+      "role": "field",
+      "label": "",
+      "value": "janhvi",
+      "frames": [],
+      "shadow_hosts": [],
+      "best": {
+        "rank": 7,
+        "name": "CSS path (backup)",
+        "why": "Built from the page structure. Works, but can break if the layout changes.",
+        "css": "div.CodeMirror.cm-s-default > div:nth-of-type(1) > textarea",
+        "xpath": null,
+        "pw": null,
+        "count": 1
+      },
+      "candidates": [
+        {
+          "rank": 7,
+          "name": "CSS path (backup)",
+          "why": "Built from the page structure. Works, but can break if the layout changes.",
+          "css": "div.CodeMirror.cm-s-default > div:nth-of-type(1) > textarea",
+          "xpath": null,
+          "pw": null,
+          "count": 1
+        },
+        {
+          "rank": 8,
+          "name": "XPath (last resort)",
+          "why": "Same idea as the CSS path, written as XPath. Use only if nothing else works.",
+          "css": null,
+          "xpath": "//*[@id='textareawrapper']/div/div[1]/textarea",
+          "pw": null,
+          "count": 1
+        }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "text": "Type \"janhvi\" in an unnamed field"
+    },
+    {
+      "id": 10,
+      "kind": "click",
+      "ts": 1795628078.0972133,
+      "ready": true,
+      "failures": [],
+      "shot": "shot_0010.png",
+      "role": "element",
+      "label": "",
+      "value": null,
+      "frames": [],
+      "shadow_hosts": [],
+      "best": {
+        "rank": 7,
+        "name": "CSS path (backup)",
+        "why": "Built from the page structure. Works, but can break if the layout changes.",
+        "css": "div.CodeMirror-scroll:nth-of-type(6)",
+        "xpath": null,
+        "pw": null,
+        "count": 1
+      },
+      "candidates": [
+        {
+          "rank": 7,
+          "name": "CSS path (backup)",
+          "why": "Built from the page structure. Works, but can break if the layout changes.",
+          "css": "div.CodeMirror-scroll:nth-of-type(6)",
+          "xpath": null,
+          "pw": null,
+          "count": 1
+        },
+        {
+          "rank": 8,
+          "name": "XPath (last resort)",
+          "why": "Same idea as the CSS path, written as XPath. Use only if nothing else works.",
+          "css": null,
+          "xpath": "//*[@id='textareawrapper']/div/div[6]",
+          "pw": null,
+          "count": 1
+        }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "text": "Click an unnamed element"
+    },
+    {
+      "id": 11,
+      "kind": "fill",
+      "ts": 1795628081.0292182,
+      "ready": true,
+      "failures": [],
+      "shot": "shot_0011.png",
+      "role": "field",
+      "label": "",
+      "value": "",
+      "frames": [],
+      "shadow_hosts": [],
+      "best": {
+        "rank": 7,
+        "name": "CSS path (backup)",
+        "why": "Built from the page structure. Works, but can break if the layout changes.",
+        "css": "div.CodeMirror.cm-s-default > div:nth-of-type(1) > textarea",
+        "xpath": null,
+        "pw": null,
+        "count": 1
+      },
+      "candidates": [
+        {
+          "rank": 7,
+          "name": "CSS path (backup)",
+          "why": "Built from the page structure. Works, but can break if the layout changes.",
+          "css": "div.CodeMirror.cm-s-default > div:nth-of-type(1) > textarea",
+          "xpath": null,
+          "pw": null,
+          "count": 1
+        },
+        {
+          "rank": 8,
+          "name": "XPath (last resort)",
+          "why": "Same idea as the CSS path, written as XPath. Use only if nothing else works.",
+          "css": null,
+          "xpath": "//*[@id='textareawrapper']/div/div[1]/textarea",
+          "pw": null,
+          "count": 1
+        }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "text": "Clear an unnamed field"
+    },
+    {
+      "id": 12,
+      "kind": "click",
+      "ts": 1795628081.2620635,
+      "ready": true,
+      "failures": [],
+      "shot": "shot_0012.png",
+      "role": "button",
+      "label": "Run ❯",
+      "value": null,
+      "frames": [],
+      "shadow_hosts": [],
+      "best": {
+        "rank": 2,
+        "name": "ID",
+        "why": "A unique id on the element. Stable as long as the id is not auto-generated.",
+        "css": "#runbtn",
+        "xpath": null,
+        "pw": null,
+        "count": 1
+      },
+      "candidates": [
+        {
+          "rank": 2,
+          "name": "ID",
+          "why": "A unique id on the element. Stable as long as the id is not auto-generated.",
+          "css": "#runbtn",
+          "xpath": null,
+          "pw": null,
+          "count": 1
+        },
+        {
+          "rank": 5,
+          "name": "Visible text",
+          "why": "Matches the text you can see. Easy to read, but breaks if the wording changes.",
+          "css": null,
+          "xpath": "//button[normalize-space()='Run ❯']",
+          "pw": "get_by_role(\"button\", name=\"Run ❯\", exact=True)",
+          "count": 1
+        },
+        {
+          "rank": 8,
+          "name": "XPath (last resort)",
+          "why": "Same idea as the CSS path, written as XPath. Use only if nothing else works.",
+          "css": null,
+          "xpath": "//*[@id='runbtn']",
+          "pw": null,
+          "count": 1
+        }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "text": "Click the \"Run ❯\" button"
+    }
+  ]
+}

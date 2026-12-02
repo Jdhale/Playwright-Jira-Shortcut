@@ -5,7 +5,8 @@ How it works (in order):
   1. browser_script.js sees you click/type and calls  Recorder.on_event(...)
   2. on_event adds a step to self.steps (text + best locator + iframe info)
   3. Playwright events (page changed, request failed, popup...) add notes or steps too
-  4. After every step, writers.save_all() rewrites the 3 result files
+  4. After every step, writers.save_all() rewrites the result files
+  5. While PAUSED (Pause button) every action is ignored; a screenshot is taken for every recorded step
 
 A step is a plain dict, for example:
   {"kind": "click", "text": 'Click the "Login" button', "best": <locator>, "frames": [...],
@@ -21,6 +22,9 @@ from urllib.parse import urlparse
 from . import writers
 from .locator_code import cand_shown, indent_block, playwright_locator, selenium_display
 from .step_text import describe_step, short
+
+# CSS used while taking screenshots: hides our own buttons and info box (the red outline stays).
+HIDE_UI_CSS = "#__rec_ui, #__rec_toast { display: none !important; }"
 
 # Step kinds that are real user actions (problem notes can be attached to these).
 ACTION_KINDS = ("click", "fill", "select", "check", "uncheck", "press_enter", "file", "blocked")
@@ -52,8 +56,12 @@ async def get_frame_chain(frame):
 class Recorder:
     """Collects the recorded steps and saves the result files."""
 
-    def __init__(self, start_url, out_dir):
-        """Remember the start URL and create the folder for the result files."""
+    def __init__(self, start_url, out_dir, screenshots=True):
+        """Remember the start URL, create the folder for the result files, set up pause state."""
+        self.screenshots = screenshots
+        self.paused = False      # True while the Pause button is active
+        self.skipped = 0         # how many actions were ignored while paused
+        self.next_id = 0         # unique id for every step (used to name screenshots)
         self.start_url = start_url
         self.out_dir = pathlib.Path(out_dir)
         self.out_dir.mkdir(parents=True, exist_ok=True)
@@ -66,6 +74,38 @@ class Recorder:
     def save_all(self):
         """Rewrite steps_for_jira.txt, locators.txt and test_playwright.py."""
         writers.save_all(self.out_dir, self.steps, self.start_url, self.started)
+
+    def export_final(self):
+        """Final export: numbered screenshots, Jira text with pictures, report.html."""
+        writers.export_final(self.out_dir, self.steps, self.start_url, self.started)
+
+    def set_paused(self, value):
+        """Pause or resume recording. When resuming, leave a note if some steps were skipped."""
+        if value == self.paused:
+            return
+        self.paused = value
+        if value:
+            self.skipped = 0
+            print("\n-- Recording PAUSED: nothing you do is recorded --")
+        else:
+            print("\n-- Recording RESUMED --")
+            if self.skipped:
+                self.add_simple_step("note", "(Some steps were skipped here - recording was paused)")
+
+    async def take_shot(self, page, step_id):
+        """Screenshot of the page right now (our buttons hidden, the used element outlined in red).
+        Returns the file name, or None if the page could not be captured (e.g. it was navigating)."""
+        name = "shot_%04d.png" % step_id
+        folder = self.out_dir / writers.RAW_DIR
+        folder.mkdir(exist_ok=True)
+        try:
+            try:
+                await page.screenshot(path=str(folder / name), style=HIDE_UI_CSS, timeout=4000)
+            except TypeError:   # older Playwright versions have no `style` option
+                await page.screenshot(path=str(folder / name), timeout=4000)
+            return name
+        except Exception:
+            return None
 
     def number_of(self, step):
         """1-based number of a step among the finished steps."""
@@ -81,6 +121,8 @@ class Recorder:
     def note_failure(self, text):
         """Attach 'something failed' to the action done in the last 5 seconds."""
         step = self.last_action_step()
+        if self.paused:
+            return
         if step and time.time() - step["ts"] < 5 and text not in step["failures"]:
             step["failures"].append(text)
             self.save_all()
@@ -92,9 +134,15 @@ class Recorder:
     async def on_event(self, source, payload):
         """Called by browser_script.js for every action. The step's place in the list is
         reserved immediately, so the order always matches what you did."""
-        step = {"kind": payload["kind"], "ts": time.time(), "ready": False, "failures": []}
+        if self.paused:
+            self.skipped += 1
+            return None
+        self.next_id += 1
+        step = {"id": self.next_id, "kind": payload["kind"], "ts": time.time(), "ready": False, "failures": []}
         self.steps.append(step)
         try:
+            if self.screenshots:
+                step["shot"] = await self.take_shot(source["page"], step["id"])
             frames = await get_frame_chain(source["frame"])
             candidates = payload.get("candidates") or []
             step.update({
@@ -103,6 +151,8 @@ class Recorder:
                 "best": candidates[0] if candidates else None, "candidates": candidates,
                 "reason": payload.get("reason"), "reason_code": payload.get("reasonCode"),
             })
+            if payload.get("coverWarning"):   # click worked, but a script click may be blocked
+                step["failures"].append(payload["coverWarning"])
             step["text"] = describe_step(step["kind"], step["role"], step["label"], step["value"],
                                          step["reason"], payload.get("action"))
             step["ready"] = True
@@ -129,7 +179,8 @@ class Recorder:
 
     def add_simple_step(self, kind, text, **extra):
         """Add a step that has no element (open website, page changed, popup)."""
-        step = {"kind": kind, "text": text, "ts": time.time(), "ready": True,
+        self.next_id += 1
+        step = {"id": self.next_id, "kind": kind, "text": text, "ts": time.time(), "ready": True,
                 "failures": [], "frames": [], "shadow_hosts": [], "best": None}
         step.update(extra)
         self.steps.append(step)
@@ -139,6 +190,9 @@ class Recorder:
     def on_navigated(self, frame):
         """The page address changed: add 'Open the website' (first time) or 'The page changed to'."""
         if frame.parent_frame is not None or frame.url in ("", "about:blank"):
+            return
+        if self.paused:
+            self.skipped += 1
             return
         last = self.steps[-1] if self.steps else None
         if last and last["kind"] in ("open", "navigate") and last.get("url") == frame.url:
@@ -162,7 +216,8 @@ class Recorder:
 
     async def on_dialog(self, dialog):
         """Playwright would silently dismiss alert/confirm popups, so accept them and log it."""
-        self.add_simple_step("dialog", 'A popup appeared: "%s" (accepted automatically)' % short(dialog.message, 100))
+        if not self.paused:
+            self.add_simple_step("dialog", 'A popup appeared: "%s" (accepted automatically)' % short(dialog.message, 100))
         await dialog.accept()
 
     # ------------------------------------------------------------------

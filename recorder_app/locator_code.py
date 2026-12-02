@@ -78,6 +78,8 @@ def playwright_action(step):
 
     if kind == "open":
         return "page.goto(%s)" % q(step["url"])
+    if kind == "note":
+        return "# (some steps were skipped here because recording was paused)"
     if kind in ("navigate", "dialog") or loc is None:
         return "# (this happened by itself, nothing to do)"
     if kind == "click":
@@ -97,6 +99,8 @@ def playwright_action(step):
     if kind == "file":
         return "# TODO: put the real file path below\n%s.set_input_files(%s)" % (loc, q(value))
     if kind == "blocked":
+        if step.get("reason_code") == "covered":
+            return "# BLOCKED: %s\n# Close the covering element first, then click: %s.click()" % (step["reason"], loc)
         if step.get("reason_code") == "readonly":
             return "expect(%s).not_to_be_editable()" % loc
         return "expect(%s).to_be_disabled()" % loc
